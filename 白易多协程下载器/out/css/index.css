@@ -1,0 +1,1326 @@
+@set custom-vscroll {
+    .base { width: 7dip; background: transparent; }
+    .slider { margin: 2dip; border-radius: 3.5dip; background: rgba(0, 0, 0, 0.16); }
+    .slider:hover { background: rgba(0, 0, 0, 0.30); }
+}
+
+html {
+    background: #ffffff;
+}
+
+body {
+    margin: 0;
+    width: *;
+    height: *;
+    overflow: hidden;
+    background: #ffffff;
+    color: #333333;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    flow: vertical;
+    cursor: default;
+}
+
+button {
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    cursor: default;
+}
+
+/* 标题栏 */
+#titlebar {
+    height: 30px;
+    width: *;
+    flow: horizontal;
+    content-vertical-align: middle;
+    background: #ffffff;
+}
+
+#titleIcon {
+    width: 16px;
+    height: 16px;
+    margin-left: 10px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+#titleIcon svg {
+    width: 14px;
+    height: 14px;
+    stroke: #1a94ff;
+    stroke-width: 1.6;
+    fill: none;
+    display: block;
+}
+
+#titlewin {
+    margin-right: *;
+    padding-left: 6px;
+    font-size: 12px;
+    color: #555555;
+}
+
+.title-btn {
+    behavior: clickable;
+    width: 38px;
+    height: 30px;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+    background: transparent;
+}
+
+.title-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.title-btn:active { background: rgba(0, 0, 0, 0.12); }
+.title-btn.btn-close:hover { background: #e81123; }
+.title-btn.btn-close:active { background: #bb124a; }
+.title-btn svg {
+    width: 10px;
+    height: 10px;
+    stroke: #64748b;
+    stroke-width: 0.9;
+    fill: none;
+    display: block;
+}
+.title-btn.btn-close:hover svg,
+.title-btn.btn-close:active svg {
+    stroke: #ffffff;
+}
+.title-btn .icon-restore { display: none; }
+[role="window-maximize"][window-maximized] .icon-maximize { display: none; }
+[role="window-maximize"][window-maximized] .icon-restore { display: block; }
+
+/* 工具栏 */
+#toolbar {
+    width: *;
+    height: 46px;
+    padding: 0 8px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-bottom: 1px solid #eeeeee;
+    background: #ffffff;
+}
+
+.tool-group {
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 6px;
+    margin-left: 6px;
+}
+
+.tool-btn {
+    behavior: clickable;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border-radius: 4px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+    background: transparent;
+}
+
+.tool-btn:hover {
+    background: #f2f5f9;
+}
+
+.tool-btn:active {
+    background: #e5ecf4;
+}
+
+.tool-btn.open {
+    background: #eaf4ff;
+}
+
+.tool-btn[disabled] {
+    background: transparent;
+}
+
+.tool-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: #4c5664;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    display: block;
+}
+
+.tool-btn svg .fill-dot {
+    fill: #4c5664;
+    stroke: none;
+}
+
+.tool-btn:hover svg {
+    stroke: #1a94ff;
+}
+
+.tool-btn:hover svg .fill-dot {
+    fill: #1a94ff;
+}
+
+.tool-btn[disabled] svg {
+    stroke: #c7ccd3;
+}
+
+.tool-btn[disabled] svg .fill-dot {
+    fill: #c7ccd3;
+}
+
+.btn-more {
+    margin-left: *;
+}
+
+/* 多选栏 */
+#multiBar {
+    width: *;
+    height: 30px;
+    padding: 0 12px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 8px;
+    background: #f0f8ff;
+    border-bottom: 1px solid #dceeff;
+    font-size: 12px;
+    color: #3b5978;
+}
+
+#multiCountText {
+    margin-right: *;
+}
+
+.mini-link-btn {
+    behavior: clickable;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #555555;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.mini-link-btn:hover {
+    border-color: #1a94ff;
+    color: #1a94ff;
+}
+
+.mini-link-btn.primary {
+    background: #1a94ff;
+    border-color: #1a94ff;
+    color: #ffffff;
+}
+
+.mini-link-btn.primary:hover {
+    background: #0d84eb;
+}
+
+/* 主列表手风琴 */
+#mainAccordion {
+    width: *;
+    height: *;
+    flow: vertical;
+    background: #ffffff;
+}
+
+.cat-header {
+    behavior: clickable;
+    width: *;
+    height: 34px;
+    padding: 0 14px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    background: #ffffff;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-top: -1px;
+}
+
+.cat-header:hover {
+    background: #fafcff;
+}
+
+.cat-title {
+    font-size: 13px;
+    color: #444444;
+}
+
+.cat-header.active .cat-title {
+    color: #1a94ff;
+}
+
+.cat-list {
+    width: *;
+    height: *;
+    overflow-y: auto;
+    vertical-scrollbar: custom-vscroll;
+    flow: vertical;
+    background: #ffffff;
+    transition: height 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cat-list.collapsed {
+    height: 0;
+    overflow-y: hidden;
+}
+
+.cat-list.collapsed .empty-state {
+    display: none;
+}
+
+.empty-state {
+    width: *;
+    height: *;
+    flow: vertical;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+    color: #a3a9b3;
+    font-size: 13px;
+}
+
+/* 任务行 */
+.task-item {
+    width: *;
+    padding: 10px 12px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-bottom: 1px solid #f5f5f5;
+    background: #ffffff;
+}
+
+.task-item:hover {
+    background: #f5f9ff;
+}
+
+.task-item.selected {
+    background: #e3f2fd;
+}
+
+.row-check {
+    box-sizing: border-box;
+    display: none;
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    border: 1px solid #b5bec9;
+    border-radius: 1px;
+    background: #ffffff;
+    flow: stack;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+body.multi-mode .row-check {
+    display: block;
+}
+
+.task-item.checked .row-check {
+    background: #1a94ff;
+    border-color: #1a94ff;
+}
+
+.row-check-mark {
+    box-sizing: border-box;
+    display: none;
+    width: 6px;
+    height: 10px;
+    margin-top: -2px;
+    border-right: 1.5px solid #ffffff;
+    border-bottom: 1.5px solid #ffffff;
+    transform: rotate(45deg);
+}
+
+.task-item.checked .row-check-mark {
+    display: block;
+}
+
+.task-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.task-icon svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.task-mid {
+    width: 1*;
+    min-width: 0;
+    flow: vertical;
+    border-spacing: 5px;
+}
+
+.task-top {
+    width: *;
+    flow: horizontal;
+    content-vertical-align: middle;
+}
+
+.task-info {
+    width: 1*;
+    min-width: 0;
+    flow: vertical;
+    border-spacing: 5px;
+}
+
+.task-name {
+    width: *;
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    color: #222222;
+}
+
+.task-prog-track {
+    width: *;
+    height: 3px;
+    background: #e6eaf0;
+    border-radius: 2px;
+    overflow: hidden;
+    flow: horizontal;
+    border-spacing: 0;
+}
+
+.task-prog-fill {
+    display: block;
+    width: 0%;
+    height: *;
+    background: #1a94ff;
+}
+
+.task-item.state-paused .task-prog-fill {
+    background: #94a3b8;
+}
+
+.task-item.state-failed .task-prog-fill {
+    background: #ef4444;
+}
+
+.task-item.state-done .task-prog-fill {
+    background: #10b981;
+}
+
+.task-prog-rest {
+    display: block;
+    width: 1*;
+    height: *;
+}
+
+.task-meta {
+    width: *;
+    flow: horizontal;
+    content-vertical-align: middle;
+    font-size: 11px;
+    color: #888f99;
+    border-spacing: 8px;
+}
+
+.meta-size {
+    width: 146px;
+    min-width: 130px;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.meta-eta {
+    min-width: 68px;
+    width: max-content;
+    margin-left: 10px;
+    text-align: center;
+    white-space: nowrap;
+    color: #888f99;
+}
+
+.meta-status {
+    width: 1*;
+    min-width: 0;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+}
+
+.task-item.state-downloading .meta-status {
+    color: #1a94ff;
+}
+
+.task-item.state-failed .meta-status {
+    color: #ef4444;
+}
+
+.task-item.state-done .meta-status {
+    color: #10b981;
+}
+
+.task-actions {
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 1px;
+    margin-left: 10px;
+}
+
+.row-btn {
+    behavior: clickable;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border-radius: 3px;
+    border: 1px solid #dce2ea;
+    background: #ffffff;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.row-btn:hover {
+    border-color: #1a94ff;
+    background: #f0f8ff;
+}
+
+.row-btn svg {
+    width: 12px;
+    height: 12px;
+    stroke: #5b6573;
+    stroke-width: 1.6;
+    fill: none;
+    display: block;
+}
+
+.row-btn:hover svg {
+    stroke: #1a94ff;
+}
+
+.row-btn.row-del:hover {
+    border-color: #ef4444;
+    background: #fff1f2;
+}
+
+.row-btn.row-del:hover svg {
+    stroke: #ef4444;
+}
+
+/* 底部状态栏 */
+#statusbar {
+    width: *;
+    height: 30px;
+    padding: 0 12px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 8px;
+    border-top: 1px solid #eeeeee;
+    background: #ffffff;
+    font-size: 12px;
+    color: #777e88;
+}
+
+.status-icon-btn {
+    behavior: clickable;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.status-icon-btn:hover {
+    background: #f2f5f9;
+}
+
+.status-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: #64748b;
+    stroke-width: 1.4;
+    fill: none;
+    display: block;
+}
+
+.status-icon-btn:hover svg,
+.status-icon-btn.has-active svg {
+    stroke: #1a94ff;
+}
+
+#statusModeBadge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #eaf4ff;
+    color: #1a94ff;
+}
+
+#statusToastSlot {
+    width: *;
+    height: 22px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+    overflow: hidden;
+}
+
+#totalSpeedText {
+    font-size: 12px;
+    color: #777e88;
+    white-space: nowrap;
+}
+
+/* Popup / Menu 弹出菜单 */
+popup.pop-menu,
+menu.pop-menu {
+    width: 138px;
+    margin: 0;
+    padding: 1px 0;
+    background: #ffffff;
+    border: 1px solid #d9d9d9;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    flow: vertical;
+    text-align: left;
+    content-horizontal-align: left;
+}
+
+popup.pop-menu.pop-wide,
+menu.pop-menu.pop-wide {
+    width: 158px;
+}
+
+#sortSubPopup,
+#afterDoneSubPopup {
+    margin-left: 1px;
+}
+
+popup.pop-menu .pop-item,
+menu.pop-menu > li.pop-item {
+    display: block;
+    width: *;
+    height: 30px;
+    margin: 0;
+    padding: 0 12px 0 14px;
+    border: none;
+    flow: horizontal;
+    content-vertical-align: middle;
+    content-horizontal-align: left;
+    text-align: left;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #222222;
+    background: #ffffff;
+    background-image: none;
+    foreground: none;
+    foreground-image: none;
+}
+
+popup.pop-menu .pop-item:hover,
+popup.pop-menu .pop-item.hot,
+menu.pop-menu > li.pop-item:hover,
+menu.pop-menu > li.pop-item:current,
+menu.pop-menu > li.pop-item:focus,
+menu.pop-menu > li.pop-item:active {
+    background: #1a94ff;
+    background-color: #1a94ff;
+    background-image: none;
+    foreground: none;
+    color: #ffffff;
+}
+
+popup.pop-menu .pop-item[disabled],
+menu.pop-menu > li.pop-item[disabled] {
+    color: #bbbbbb;
+    background: #ffffff;
+}
+
+popup.pop-menu .pop-label,
+menu.pop-menu > li.pop-item > .pop-label {
+    display: block;
+    width: 1*;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
+
+popup.pop-menu .pop-check,
+menu.pop-menu > li.pop-item > .pop-check {
+    display: block;
+    width: 24px;
+    min-width: 24px;
+    margin: 0 0 0 4px;
+    padding: 0;
+    text-align: right;
+    font-size: 11px;
+    color: #1a94ff;
+}
+
+popup.pop-menu .pop-item:hover > .pop-check,
+popup.pop-menu .pop-item.hot > .pop-check,
+menu.pop-menu > li.pop-item:hover > .pop-check,
+menu.pop-menu > li.pop-item:current > .pop-check {
+    color: #ffffff;
+}
+
+popup.pop-menu .pop-arrow,
+menu.pop-menu > li.pop-item > .pop-arrow {
+    display: block;
+    width: 10px;
+    height: 12px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+popup.pop-menu .pop-arrow svg,
+menu.pop-menu > li.pop-item > .pop-arrow svg {
+    width: 7px;
+    height: 11px;
+    stroke: #888888;
+    stroke-width: 1.4;
+    fill: none;
+    display: block;
+}
+
+popup.pop-menu .pop-item:hover > .pop-arrow svg,
+menu.pop-menu > li.pop-item:hover > .pop-arrow svg,
+menu.pop-menu > li.pop-item:current > .pop-arrow svg {
+    stroke: #ffffff;
+}
+
+popup.pop-menu .pop-sep,
+menu.pop-menu > hr.pop-sep {
+    display: block;
+    width: *;
+    height: 1px;
+    margin: 3px 0;
+    padding: 0;
+    border: 0;
+    background: #eeeeee;
+}
+
+/* 自绘编辑框右键菜单 */
+#textContextMenu {
+    width: 132px;
+    padding: 2px 0;
+    flow: vertical;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #d9d9d9;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    font-size: 12px;
+}
+#textContextMenu > div {
+    height: 25px;
+    padding: 0 10px;
+    flow: horizontal;
+    content-vertical-align: middle;
+}
+#textContextMenu > div:hover {
+    color: #ffffff;
+    background: #1a94ff;
+}
+#textContextMenu > div[disabled] {
+    color: #bbbbbb;
+    background: #ffffff;
+}
+#textContextMenu span { width: 1*; }
+#textContextMenu kbd { color: #888888; font-size: 10px; }
+#textContextMenu > div:hover kbd { color: #ffffff; }
+#textContextMenu > div[disabled] kbd { color: #bbbbbb; }
+#textContextMenu hr {
+    width: *;
+    height: 1px;
+    margin: 3px 0;
+    border: 0;
+    background: #eeeeee;
+}
+
+/* 模态遮罩弹窗 */
+.modal-overlay {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 30px;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.36);
+    z-index: 90;
+    flow: vertical;
+}
+
+.modal-overlay.active {
+    display: block;
+}
+
+.modal-box {
+    margin: *;
+    background: #ffffff;
+    border: 1px solid #d4d8de;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    flow: vertical;
+}
+
+.modal-new-task {
+    width: 360px;
+}
+
+.modal-settings {
+    width: 370px;
+}
+
+.modal-confirm {
+    width: 330px;
+}
+
+.modal-schedule {
+    width: 334px;
+}
+
+.sched-form-row {
+    width: *;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.sched-num-input {
+    width: 34px;
+    min-width: 0;
+    max-width: 34px;
+    height: 28px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    text-align: center;
+    font-size: 12px;
+    color: #333333;
+    background: #ffffff;
+}
+
+.sched-num-input:focus {
+    border-color: #1a94ff;
+}
+
+.sched-unit {
+    font-size: 12px;
+    color: #444444;
+    white-space: nowrap;
+}
+
+.gui-select {
+    box-sizing: border-box;
+    width: 1*;
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #222222;
+    cursor: default;
+}
+.gui-select:hover, .gui-select.open { border-color: #1a94ff; }
+.gui-select .caption {
+    width: *;
+    height: *;
+    flow: horizontal;
+    content-vertical-align: middle;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.gui-select .arrow-svg {
+    width: 9px;
+    height: 6px;
+    margin-left: 6px;
+    stroke: #666666;
+    stroke-width: 1.5;
+    fill: none;
+}
+.gui-select-popup {
+    max-height: 184px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2px 0;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    flow: vertical;
+}
+.gui-select-popup .option-item {
+    width: *;
+    height: 28px;
+    padding: 0 10px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    font-size: 12px;
+    color: #222222;
+    background: #ffffff;
+    white-space: nowrap;
+}
+.gui-select-popup .option-item:hover {
+    background: #f0f7ff;
+    color: #1a94ff;
+}
+.gui-select-popup .option-item.hot {
+    background: #1a94ff;
+    color: #ffffff;
+}
+
+.sched-btn-row {
+    width: *;
+    flow: horizontal;
+    content-horizontal-align: center;
+    margin-bottom: 10px;
+}
+
+.sched-add-btn {
+    behavior: clickable;
+    min-width: 84px;
+    height: 28px;
+    padding: 0 18px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #1e7e45;
+    background: #e8f7ee;
+    border: 1px solid #b7e4c7;
+    white-space: nowrap;
+}
+
+.sched-add-btn:hover {
+    background: #d7f1e1;
+}
+
+.sched-list {
+    width: *;
+    max-height: 140px;
+    overflow-y: auto;
+    vertical-scrollbar: custom-vscroll;
+    flow: vertical;
+}
+
+.sched-empty {
+    font-size: 11.5px;
+    color: #999999;
+    padding: 4px 0;
+}
+
+.sched-row {
+    width: *;
+    height: 28px;
+    padding: 0 8px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-radius: 3px;
+    background: #f8fafc;
+    margin-bottom: 4px;
+}
+
+.sched-row-text {
+    width: *;
+    font-size: 12px;
+    color: #334155;
+}
+
+.sched-row-del {
+    behavior: clickable;
+    height: 22px;
+    padding: 0 8px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    content-horizontal-align: center;
+    font-size: 11.5px;
+    color: #ef4444;
+    border-radius: 2px;
+}
+
+.sched-row-del:hover {
+    background: #fdecec;
+}
+
+.modal-header {
+    width: *;
+    height: 36px;
+    padding: 0 12px 0 16px;
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-title {
+    margin-right: *;
+    font-size: 13px;
+    color: #333333;
+}
+
+.modal-close {
+    behavior: clickable;
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.modal-close:hover {
+    background: #f2f2f2;
+}
+
+.modal-close svg {
+    width: 10px;
+    height: 10px;
+    stroke: #666666;
+    stroke-width: 1.2;
+    fill: none;
+    display: block;
+}
+
+.modal-body {
+    width: *;
+    padding: 16px;
+    box-sizing: border-box;
+    flow: vertical;
+    border-spacing: 12px;
+}
+
+.new-task-input-wrap {
+    width: *;
+    height: 112px;
+    background: #ffffff;
+    flow: stack;
+}
+
+#newTaskPlaceholder {
+    width: *;
+    height: *;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #999999;
+    background: transparent;
+    cursor: text;
+}
+
+/* 新建任务文本框与分裂按钮 */
+#newTaskInput {
+    box-sizing: border-box;
+    width: *;
+    height: 112px;
+    padding: 8px 10px;
+    border: 1px solid #1a94ff;
+    outline: none;
+    background: transparent;
+    color: #222222;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: none;
+}
+
+.form-tip {
+    font-size: 11px;
+    color: #ef4444;
+}
+
+.split-btn-wrap {
+    width: *;
+    height: 38px;
+    flow: horizontal;
+    border-spacing: 0;
+}
+
+.split-main-btn {
+    behavior: clickable;
+    width: 1*;
+    height: *;
+    background: #0d99ff;
+    color: #ffffff;
+    font-size: 14px;
+    border-radius: 2px 0 0 2px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.split-main-btn:hover {
+    background: #0086ea;
+}
+
+.split-main-btn:active {
+    background: #0075cf;
+}
+
+.split-arrow-btn {
+    behavior: clickable;
+    width: 36px;
+    height: *;
+    background: #0d99ff;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0 2px 2px 0;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.split-arrow-btn:hover {
+    background: #0086ea;
+}
+
+.split-arrow-btn:active {
+    background: #0075cf;
+}
+
+.split-arrow-btn svg {
+    width: 10px;
+    height: 6px;
+    fill: #ffffff;
+    display: block;
+}
+
+/* 设置中心表单控件 */
+.settings-body {
+    border-spacing: 10px;
+}
+
+.form-row {
+    width: *;
+    flow: vertical;
+    border-spacing: 5px;
+}
+
+.form-grid-row {
+    width: *;
+    flow: horizontal;
+    border-spacing: 10px;
+}
+
+.form-col {
+    width: 1*;
+    flow: vertical;
+    border-spacing: 5px;
+}
+
+.form-label {
+    font-size: 12px;
+    color: #555555;
+}
+
+.dir-row {
+    width: *;
+    flow: horizontal;
+    border-spacing: 6px;
+}
+
+input[type="text"] {
+    box-sizing: border-box;
+    width: 1*;
+    min-width: 0;
+    height: 30px;
+    padding: 0 8px;
+    content-vertical-align: middle;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    outline: none;
+    color: #222222;
+    font-size: 12px;
+    cursor: text;
+}
+
+input[type="text"]:hover {
+    border-color: #60a5fa;
+}
+
+input[type="text"]:focus,
+input[type="text"][text-menu-open] {
+    border-color: #1a94ff;
+}
+
+.btn-group {
+    width: *;
+    flow: horizontal;
+    border-spacing: 0;
+}
+
+.group-btn {
+    behavior: clickable;
+    width: 1*;
+    height: 28px;
+    font-size: 11px;
+    color: #444444;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-right: none;
+    border-radius: 0;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.group-btn:last-child {
+    border-right: 1px solid #d1d5db;
+}
+
+.group-btn:hover {
+    background: #f0f8ff;
+}
+
+.group-btn.active {
+    background: #1a94ff;
+    border-color: #1a94ff;
+    color: #ffffff;
+}
+
+/* 复选框（按 SciterUI 指南无 absolute 写法） */
+.gui-check {
+    flow: horizontal;
+    content-vertical-align: middle;
+    border-spacing: 7px;
+    font-size: 12px;
+    color: #444444;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.gui-check input[type="checkbox"] {
+    display: none;
+}
+
+.gui-check-box {
+    box-sizing: border-box;
+    display: block;
+    width: 16px;
+    height: 16px;
+    flow: stack;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+    border: 1px solid #b5bec9;
+    border-radius: 1px;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gui-check-mark {
+    box-sizing: border-box;
+    display: none;
+    width: 6px;
+    height: 10px;
+    margin-top: -2px;
+    border-right: 1.5px solid #ffffff;
+    border-bottom: 1.5px solid #ffffff;
+    transform: rotate(45deg);
+}
+
+.gui-check input[type="checkbox"]:checked + .gui-check-box {
+    background-color: #1a94ff;
+    border-color: #1a94ff;
+}
+
+.gui-check input[type="checkbox"]:checked + .gui-check-box .gui-check-mark {
+    display: block;
+}
+
+.gui-check:hover .gui-check-box {
+    border-color: #1a94ff;
+}
+
+.confirm-msg {
+    font-size: 13px;
+    color: #333333;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    width: *;
+    flow: horizontal;
+    border-spacing: 8px;
+    margin-top: 4px;
+}
+
+.modal-actions > button:first-child {
+    margin-left: *;
+}
+
+.btn-primary, .btn-secondary, .btn-danger {
+    behavior: clickable;
+    height: 30px;
+    padding: 0 14px;
+    border-radius: 2px;
+    font-size: 12px;
+    flow: horizontal;
+    content-horizontal-align: center;
+    content-vertical-align: middle;
+}
+
+.btn-primary {
+    background: #1a94ff;
+    color: #ffffff;
+}
+.btn-primary:hover { background: #0d84eb; }
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #333333;
+    border: 1px solid #d1d5db;
+}
+.btn-secondary:hover { background: #e5e7eb; }
+
+.btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+.btn-danger:hover { background: #dc2626; }
+
+/* 底部状态栏轻提示（柔和绿/柔和红） */
+#toastBanner {
+    max-width: 100%;
+    height: 22px;
+    line-height: 20px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 11.5px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #e8f7ee;
+    border: 1px solid #b7e4c7;
+    color: #1e7e45;
+}
+#toastBanner.error {
+    background: #fdecec;
+    border: 1px solid #f5c2c7;
+    color: #b91c1c;
+}

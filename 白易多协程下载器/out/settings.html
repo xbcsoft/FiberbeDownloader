@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html window-frame="extended">
+<head>
+    <meta charset="UTF-8">
+    <title>设置中心</title>
+    <style>
+        html { background: #ffffff; }
+        body {
+            margin: 0;
+            width: *;
+            height: *;
+            overflow: hidden;
+            background: #ffffff;
+            color: #333333;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            flow: vertical;
+            cursor: default;
+        }
+        button {
+            box-sizing: border-box;
+            padding: 0;
+            border: none;
+            border-radius: 2px;
+            background: transparent;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            cursor: default;
+        }
+
+        /* 标题栏 */
+        #titlebar {
+            height: 34px;
+            width: *;
+            flow: horizontal;
+            content-vertical-align: middle;
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+        }
+        #titlewin {
+            margin-right: *;
+            padding-left: 16px;
+            font-size: 13px;
+            color: #333333;
+        }
+        .title-btn {
+            behavior: clickable;
+            width: 38px;
+            height: 34px;
+            border: 0;
+            border-radius: 0;
+            padding: 0;
+            flow: horizontal;
+            content-horizontal-align: center;
+            content-vertical-align: middle;
+            background: transparent;
+        }
+        .title-btn.btn-close:hover { background: #e81123; }
+        .title-btn.btn-close:active { background: #bb124a; }
+        .title-btn svg {
+            width: 10px;
+            height: 10px;
+            stroke: #64748b;
+            stroke-width: 1.0;
+            fill: none;
+            display: block;
+        }
+        .title-btn.btn-close:hover svg,
+        .title-btn.btn-close:active svg {
+            stroke: #ffffff;
+        }
+
+        /* 表单内容 */
+        #content {
+            width: *;
+            height: *;
+            padding: 16px 18px;
+            box-sizing: border-box;
+            flow: vertical;
+            border-spacing: 12px;
+        }
+        .form-row {
+            width: *;
+            flow: vertical;
+            border-spacing: 5px;
+        }
+        .form-grid-row {
+            width: *;
+            flow: horizontal;
+            border-spacing: 12px;
+        }
+        .form-col {
+            width: 1*;
+            flow: vertical;
+            border-spacing: 5px;
+        }
+        .form-label {
+            font-size: 12px;
+            color: #555555;
+        }
+        .dir-row {
+            width: *;
+            flow: horizontal;
+            border-spacing: 8px;
+        }
+        input[type="text"] {
+            box-sizing: border-box;
+            width: 1*;
+            min-width: 0;
+            height: 30px;
+            padding: 0 8px;
+            content-vertical-align: middle;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 2px;
+            outline: none;
+            color: #222222;
+            font-size: 12px;
+            cursor: text;
+        }
+        input[type="text"]:hover { border-color: #60a5fa; }
+        input[type="text"]:focus,
+        input[type="text"][text-menu-open] { border-color: #1a94ff; }
+
+        .gui-select {
+            box-sizing: border-box;
+            width: 1*;
+            min-width: 0;
+            height: 30px;
+            padding: 0 8px;
+            flow: horizontal;
+            content-vertical-align: middle;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 2px;
+            font-size: 12px;
+            color: #222222;
+            cursor: default;
+        }
+        .gui-select:hover, .gui-select.open { border-color: #1a94ff; }
+        .gui-select .caption {
+            width: *;
+            height: *;
+            flow: horizontal;
+            content-vertical-align: middle;
+            overflow-x: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .gui-select .arrow-svg {
+            width: 9px;
+            height: 6px;
+            margin-left: 6px;
+            stroke: #666666;
+            stroke-width: 1.5;
+            fill: none;
+        }
+        .gui-select-popup {
+            max-height: 184px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 2px 0;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            flow: vertical;
+        }
+        .gui-select-popup .option-item {
+            width: *;
+            height: 28px;
+            padding: 0 10px;
+            flow: horizontal;
+            content-vertical-align: middle;
+            font-size: 12px;
+            color: #222222;
+            background: #ffffff;
+        }
+        .gui-select-popup .option-item:hover {
+            background: #f0f7ff;
+            color: #1a94ff;
+        }
+        .gui-select-popup .option-item.hot {
+            background: #1a94ff;
+            color: #ffffff;
+        }
+
+        .gui-check {
+            flow: horizontal;
+            content-vertical-align: middle;
+            border-spacing: 7px;
+            font-size: 12px;
+            color: #444444;
+            white-space: nowrap;
+            cursor: default;
+        }
+        .gui-check input[type="checkbox"] { display: none; }
+        .gui-check-box {
+            box-sizing: border-box;
+            display: block;
+            width: 16px;
+            height: 16px;
+            flow: stack;
+            content-horizontal-align: center;
+            content-vertical-align: middle;
+            border: 1px solid #b5bec9;
+            border-radius: 1px;
+            background-color: #ffffff;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .gui-check-mark {
+            box-sizing: border-box;
+            display: none;
+            width: 6px;
+            height: 10px;
+            margin-top: -2px;
+            border-right: 1.5px solid #ffffff;
+            border-bottom: 1.5px solid #ffffff;
+            transform: rotate(45deg);
+        }
+        .gui-check input[type="checkbox"]:checked + .gui-check-box {
+            background-color: #1a94ff;
+            border-color: #1a94ff;
+        }
+        .gui-check input[type="checkbox"]:checked + .gui-check-box .gui-check-mark {
+            display: block;
+        }
+        .gui-check:hover .gui-check-box {
+            border-color: #1a94ff;
+        }
+
+        .form-inline-row {
+            width: *;
+            flow: horizontal;
+            content-vertical-align: middle;
+            border-spacing: 12px;
+        }
+        .form-inline-item {
+            width: auto;
+            flow: horizontal;
+            content-vertical-align: middle;
+            border-spacing: 6px;
+        }
+        .form-inline-item .form-label {
+            width: auto;
+            white-space: nowrap;
+        }
+        .form-inline-item .gui-select {
+            width: 49px;
+            padding: 0 7px;
+        }
+        .form-inline-item input[type="text"] {
+            width: 44px;
+            min-width: 44px;
+        }
+
+        /* 自绘编辑框右键菜单 */
+        #textContextMenu {
+            width: 132px;
+            padding: 2px 0;
+            flow: vertical;
+            background: #ffffff;
+            color: #222222;
+            border: 1px solid #d9d9d9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            font-size: 12px;
+        }
+        #textContextMenu > div {
+            height: 25px;
+            padding: 0 10px;
+            flow: horizontal;
+            content-vertical-align: middle;
+        }
+        #textContextMenu > div:hover {
+            color: #ffffff;
+            background: #1a94ff;
+        }
+        #textContextMenu > div[disabled] {
+            color: #bbbbbb;
+            background: #ffffff;
+        }
+        #textContextMenu span { width: 1*; }
+        #textContextMenu kbd { color: #888888; font-size: 10px; }
+        #textContextMenu > div:hover kbd { color: #ffffff; }
+        #textContextMenu > div[disabled] kbd { color: #bbbbbb; }
+        #textContextMenu hr {
+            width: *;
+            height: 1px;
+            margin: 3px 0;
+            border: 0;
+            background: #eeeeee;
+        }
+
+        .footer {
+            width: *;
+            height: 52px;
+            padding: 0 18px;
+            box-sizing: border-box;
+            flow: horizontal;
+            content-vertical-align: middle;
+            border-spacing: 8px;
+            border-top: 1px solid #f0f0f0;
+            background: #fafafa;
+        }
+        .footer > button:first-child { margin-left: *; }
+
+        .btn-primary, .btn-secondary {
+            behavior: clickable;
+            height: 30px;
+            padding: 0 16px;
+            border-radius: 2px;
+            font-size: 12px;
+            flow: horizontal;
+            content-horizontal-align: center;
+            content-vertical-align: middle;
+        }
+        .btn-primary {
+            background: #1a94ff;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: #0d84eb; }
+        .btn-secondary {
+            background: #ffffff;
+            color: #333333;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover { background: #f3f4f6; }
+    </style>
+</head>
+<body>
+    <div id="titlebar" role="window-caption">
+        <span id="titlewin">设置中心</span>
+        <button class="title-btn btn-close" role="window-close" title="关闭">
+            <svg viewBox="0 0 10 10"><line x1="0.5" y1="0.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="0.5" x2="0.5" y2="9.5" /></svg>
+        </button>
+    </div>
+
+    <div id="content">
+        <div class="form-row">
+            <div class="form-label">默认下载目录</div>
+            <div class="dir-row">
+                <input type="text" id="cfgDefaultDir" />
+                <button class="btn-secondary" id="btnBrowseDir">浏览</button>
+            </div>
+        </div>
+        <div class="form-grid-row">
+            <div class="form-col">
+                <div class="form-label">单任务协程数 (1-16)</div>
+                <input type="text" id="cfgWorkerCount" />
+            </div>
+            <div class="form-col">
+                <div class="form-label">分片大小 (KB)</div>
+                <input type="text" id="cfgChunkKB" />
+            </div>
+        </div>
+        <div class="form-inline-row">
+            <div class="form-inline-item">
+                <div class="form-label">最大同时下载任务数</div>
+                <div class="gui-select" id="cfgSeqSelect" tabindex="0">
+                    <div class="caption" id="cfgSeqCaption">∞</div>
+                    <svg class="arrow-svg" viewBox="0 0 10 6"><path d="M1 1 L5 5 L9 1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    <popup class="gui-select-popup" id="cfgSeqPopup"></popup>
+                </div>
+            </div>
+            <div class="form-inline-item">
+                <div class="form-label">单分片重试次数</div>
+                <input type="text" id="cfgMaxRetries" />
+            </div>
+        </div>
+        <div class="form-row">
+            <label class="gui-check">
+                <input type="checkbox" id="cfgCloseToTray" />
+                <span class="gui-check-box"><span class="gui-check-mark"></span></span>
+                <span>点击主窗口关闭按钮时最小化到系统托盘</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="btn-secondary" id="btnCancel">取消</button>
+        <button class="btn-primary" id="btnSave">保存设置</button>
+    </div>
+
+    <popup id="textContextMenu">
+        <div class="context-command-item" data-command="undo"><span>撤销</span><kbd>Ctrl+Z</kbd></div>
+        <hr>
+        <div class="context-command-item" data-command="cut"><span>剪切</span><kbd>Ctrl+X</kbd></div>
+        <div class="context-command-item" data-command="copy"><span>复制</span><kbd>Ctrl+C</kbd></div>
+        <div class="context-command-item" data-command="paste"><span>粘贴</span><kbd>Ctrl+V</kbd></div>
+        <div class="context-command-item" data-command="delete"><span>删除</span><kbd>Del</kbd></div>
+        <hr>
+        <div class="context-command-item" data-command="select-all"><span>全选</span><kbd>Ctrl+A</kbd></div>
+    </popup>
+
+    <script>
+        var seqVal = 0;
+        var seqSelect = document.getElementById("cfgSeqSelect");
+        var seqCaption = document.getElementById("cfgSeqCaption");
+        var seqPopup = document.getElementById("cfgSeqPopup");
+        var seqDismissedTime = 0;
+
+        (function initSeqOptions() {
+            var html = '<div class="option-item" data-val="0">∞</div>';
+            for (var i = 1; i <= 20; i++) {
+                html += '<div class="option-item" data-val="' + i + '">' + i + '</div>';
+            }
+            seqPopup.innerHTML = html;
+        })();
+
+        function syncSeqSelect() {
+            if (seqVal < 0) seqVal = 0;
+            if (seqVal > 20) seqVal = 20;
+            seqCaption.innerText = (seqVal === 0) ? "∞" : String(seqVal);
+            seqPopup.querySelectorAll(".option-item").forEach(function (el) {
+                var v = parseInt(el.getAttribute("data-val"), 10);
+                if (v === seqVal) el.classList.add("hot");
+                else el.classList.remove("hot");
+            });
+        }
+
+        window.loadSettingsData = function (s) {
+            if (!s) return;
+            try {
+                document.getElementById("cfgDefaultDir").value = s.defaultDir || "";
+                document.getElementById("cfgWorkerCount").value = String(s.workerCount || 4);
+                document.getElementById("cfgChunkKB").value = String(s.chunkSizeKB || 512);
+                document.getElementById("cfgMaxRetries").value = String(s.maxRetries !== undefined ? s.maxRetries : 5);
+                document.getElementById("cfgCloseToTray").checked = !!s.closeToTray;
+                seqVal = s.maxConcurrent || 0;
+                syncSeqSelect();
+            } catch (e) {}
+        };
+
+        seqSelect.addEventListener("mousedown", function (evt) {
+            if (evt.target && evt.target.closest("popup")) return;
+            if (evt.button === 2) return;
+            evt.preventDefault();
+            if (seqPopup.state.popup) {
+                seqPopup.state.popup = false;
+                return;
+            }
+            if (Date.now() - seqDismissedTime < 150) return;
+            seqPopup.style.width = seqSelect.offsetWidth + "px";
+            seqSelect.classList.add("open");
+            seqSelect.getBoundingClientRect();
+            seqSelect.popup(seqPopup, "bottom-left");
+        });
+        seqSelect.addEventListener("popupdismissed", function () {
+            seqDismissedTime = Date.now();
+            seqSelect.classList.remove("open");
+        });
+        seqPopup.addEventListener("mousedown", function (evt) {
+            evt.stopPropagation();
+        });
+        seqPopup.addEventListener("mouseup", function (evt) {
+            if (evt.button === 2) return;
+            var item = evt.target.closest(".option-item");
+            if (!item) return;
+            evt.preventDefault();
+            evt.stopPropagation();
+            seqVal = parseInt(item.getAttribute("data-val"), 10) || 0;
+            syncSeqSelect();
+            seqPopup.state.popup = false;
+        });
+
+        document.getElementById("btnBrowseDir").addEventListener("click", function () {
+            if (typeof nativeBrowseDir !== "function") return;
+            var chosen = nativeBrowseDir(document.getElementById("cfgDefaultDir").value || "");
+            if (chosen) {
+                document.getElementById("cfgDefaultDir").value = chosen;
+            }
+        });
+
+        document.getElementById("btnCancel").addEventListener("click", function () {
+            if (typeof nativeCloseSettings === "function") nativeCloseSettings();
+        });
+
+        document.getElementById("btnSave").addEventListener("click", function () {
+            if (typeof nativeApplySettings !== "function") return;
+            var wc = parseInt(document.getElementById("cfgWorkerCount").value, 10);
+            if (isNaN(wc)) wc = 4;
+            var ck = parseInt(document.getElementById("cfgChunkKB").value, 10);
+            if (isNaN(ck)) ck = 512;
+            var mr = parseInt(document.getElementById("cfgMaxRetries").value, 10);
+            if (isNaN(mr)) mr = 5;
+            nativeApplySettings({
+                defaultDir: document.getElementById("cfgDefaultDir").value || "",
+                workerCount: wc,
+                maxConcurrent: seqVal,
+                chunkSizeKB: ck,
+                maxRetries: mr,
+                closeToTray: !!document.getElementById("cfgCloseToTray").checked
+            });
+        });
+
+        setTimeout(function () {
+            if (typeof nativeGetSettings === "function") {
+                window.loadSettingsData(nativeGetSettings());
+            }
+        }, 0);
+
+        // 自绘编辑框右键菜单
+        (function initTextContextMenu() {
+            var activeTarget = null;
+            var activeSnapshot = null;
+            var executing = false;
+            var snapshots = new WeakMap();
+            var cmds = {
+                "undo": "edit:undo", "cut": "edit:cut", "copy": "edit:copy",
+                "paste": "edit:paste", "delete": "edit:delete-next", "select-all": "edit:selectall"
+            };
+            function getApi(t) { return t.edit || t.textarea; }
+            function capture(t) {
+                var api = getApi(t);
+                var s = { text: api.selectionText || "", start: api.selectionStart, end: api.selectionEnd };
+                snapshots.set(t, s);
+                return s;
+            }
+            function canRun(t, cmd) {
+                var hasSel = activeSnapshot.text.length > 0;
+                if (cmd === "copy") return hasSel;
+                if (cmd === "select-all") return t.value.length > 0;
+                if (cmd === "cut" || cmd === "delete") return hasSel;
+                if (cmd === "undo") return t.hasAttribute("data-can-undo");
+                try {
+                    if (typeof t.checkCommand === "function") return (t.checkCommand(cmds[cmd]) & 0x02) === 0;
+                } catch (e) {}
+                return true;
+            }
+            var menu = document.getElementById("textContextMenu");
+            menu.addEventListener("popupdismissed", function () {
+                if (!activeTarget) return;
+                if (!executing && !activeTarget.state.focus) {
+                    var s = capture(activeTarget);
+                    getApi(activeTarget).selectRange(s.end, s.end);
+                }
+            });
+            menu.addEventListener("mousedown", function (evt) { evt.stopPropagation(); });
+            menu.addEventListener("mouseup", function (evt) {
+                if (evt.button === 2) return;
+                var item = evt.target.closest(".context-command-item");
+                if (!item || item.hasAttribute("disabled")) return;
+                evt.preventDefault();
+                evt.stopPropagation();
+                executing = true;
+                var cmd = item.getAttribute("data-command");
+                var api = getApi(activeTarget);
+                var exec = typeof activeTarget.execCommand === "function"
+                    ? activeTarget.execCommand.bind(activeTarget)
+                    : (typeof activeTarget.executeCommand === "function" ? activeTarget.executeCommand.bind(activeTarget) : null);
+                if (cmd !== "copy") {
+                    activeTarget.focus();
+                    api.selectRange(activeSnapshot.start, activeSnapshot.end);
+                }
+                if (cmd === "cut" && exec) exec("edit:cut");
+                else if (cmd === "copy" && exec) exec("edit:copy");
+                else if (cmd === "select-all") api.selectAll();
+                else if (exec) exec(cmds[cmd]);
+                menu.state.popup = false;
+                if (cmd === "copy") activeTarget.state.focus = true;
+                executing = false;
+            });
+            document.querySelectorAll("input[type='text']").forEach(function (target) {
+                target.addEventListener("keyup", function () { capture(target); });
+                target.addEventListener("input", function () { target.setAttribute("data-can-undo", "true"); capture(target); });
+                target.addEventListener("mouseup", function (evt) { if (evt.button !== 2) capture(target); });
+                target.addEventListener("mousedown", function (evt) {
+                    if (evt.button !== 2) return;
+                    evt.preventDefault();
+                    evt.stopPropagation();
+                    target.focus();
+                    target.state.focus = true;
+                    activeTarget = target;
+                    var curSel = getApi(target).selectionText || "";
+                    activeSnapshot = curSel.length > 0 ? capture(target) : (snapshots.get(target) || capture(target));
+                    menu.querySelectorAll(".context-command-item").forEach(function (it) {
+                        if (canRun(target, it.getAttribute("data-command"))) it.removeAttribute("disabled");
+                        else it.setAttribute("disabled", "");
+                    });
+                    var x = evt.windowX || evt.clientX || 0;
+                    var y = evt.windowY || evt.clientY || 0;
+                    document.body.popup(menu, { anchorAt: 7, popupAt: 7, x: x, y: y });
+                });
+                target.addEventListener("contextmenu", function (evt) { evt.preventDefault(); evt.stopPropagation(); });
+            });
+        })();
+    </script>
+</body>
+</html>

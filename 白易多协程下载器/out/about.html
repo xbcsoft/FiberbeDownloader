@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html window-frame="extended">
+<head>
+    <meta charset="UTF-8">
+    <title>关于</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            background: #ffffff;
+        }
+        body {
+            margin: 0;
+            width: *;
+            height: *;
+            overflow: hidden;
+            background: #ffffff;
+            color: #333333;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            flow: vertical;
+            cursor: default;
+        }
+        button {
+            box-sizing: border-box;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            cursor: default;
+        }
+
+        /* 顶部无边框拖拽栏与右上角关闭按钮 */
+        #titlebar {
+            height: 28px;
+            width: *;
+            flow: horizontal;
+            content-vertical-align: middle;
+            background: #ffffff;
+        }
+        .caption-spacer {
+            width: *;
+            height: *;
+        }
+        .title-btn {
+            behavior: clickable;
+            width: 34px;
+            height: 28px;
+            border: 0;
+            border-radius: 0;
+            flow: horizontal;
+            content-horizontal-align: center;
+            content-vertical-align: middle;
+            background: transparent;
+        }
+        .title-btn.btn-close:hover { background: #e81123; }
+        .title-btn.btn-close:active { background: #bb124a; }
+        .title-btn svg {
+            width: 10px;
+            height: 10px;
+            stroke: #888888;
+            stroke-width: 1.1;
+            fill: none;
+            display: block;
+        }
+        .title-btn.btn-close:hover svg,
+        .title-btn.btn-close:active svg {
+            stroke: #ffffff;
+        }
+
+        /* 主体居中展示区（仿图2布局 + 图3文字细节） */
+        #about-body {
+            width: *;
+            height: *;
+            padding: 0 28px 18px 28px;
+            flow: vertical;
+            content-horizontal-align: center;
+        }
+
+        .brand-hero {
+            flow: horizontal;
+            content-vertical-align: middle;
+            border-spacing: 12px;
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #38a3ff 0%, #1a94ff 55%, #0b76e0 100%);
+            box-shadow: 0 4px 12px rgba(26, 148, 255, 0.28);
+            flow: horizontal;
+            content-horizontal-align: center;
+            content-vertical-align: middle;
+        }
+        .brand-logo svg {
+            width: 22px;
+            height: 22px;
+            stroke: #ffffff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            display: block;
+        }
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #162436;
+            letter-spacing: 0.5px;
+        }
+
+        .edition-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222222;
+				margin-top: 20px;
+            margin-bottom: 6px;
+				text-align:center;
+        }
+        .version-line {
+            font-size: 12px;
+            color: #444444;
+            margin-bottom: 30px;
+				text-align:right;
+        }
+
+        /* 底部版权与引擎署名 */
+        .footer-credits {
+            width: *;
+            flow: vertical;
+            content-horizontal-align: center;
+            border-spacing: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #f2f4f7;
+        }
+        .credit-line {
+            font-size: 12px;
+            color: #999999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="titlebar">
+        <div class="caption-spacer" role="window-caption"></div>
+        <button class="title-btn btn-close" id="btnClose" role="window-close" title="关闭">
+            <svg viewBox="0 0 10 10"><line x1="0.5" y1="0.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="0.5" x2="0.5" y2="9.5" /></svg>
+        </button>
+    </div>
+
+    <div id="about-body">
+        <div class="brand-hero">
+            <div class="brand-logo">
+                <svg viewBox="0 0 16 16"><path d="M8 2.2v7.8M4.5 7L8 10.5 11.5 7M3 13.2h10" /></svg>
+            </div>
+            <div class="brand-name">白易下载器<span style="font-size:14pt">(暂仅HTTP)</span></div>
+        </div>
+
+        <div class="edition-title">多任务、多协程、断点续传、带进度、低开销</div>
+        <div class="version-line">GUI版本: 1.0.0, 内核版本: 1.0.0</div>
+
+        <div class="footer-credits">
+            <div class="credit-line">白易 © xbcsoft. 保留GUI与下载内核所有权利</div>
+            <div class="credit-line">UI引擎 Sciter © Terra Informatica Software, Inc.</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("keydown", function (evt) {
+            if (evt.key === "Escape" || evt.keyCode === 27) Window.this.close();
+        });
+    </script>
+</body>
+</html>

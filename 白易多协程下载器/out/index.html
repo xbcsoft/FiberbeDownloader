@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html window-frame="extended">
+<head>
+    <meta charset="UTF-8">
+    <title>白易多协程下载器</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- 自定义标题栏 -->
+    <div id="titlebar" role="window-caption">
+        <span id="titleIcon">
+            <svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10" /></svg>
+        </span>
+        <span id="titlewin">白易多协程下载器</span>
+        <button class="title-btn" role="window-minimize" title="最小化">
+            <svg viewBox="0 0 10 10"><line x1="0" y1="5" x2="10" y2="5" /></svg>
+        </button>
+        <button class="title-btn btn-maximize" role="window-maximize" title="最大化">
+            <svg class="icon-maximize" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" /></svg>
+            <svg class="icon-restore" viewBox="0 0 10 10"><rect x="0.5" y="2.5" width="7" height="7" /><path d="M 2.5 0.5 L 9.5 0.5 L 9.5 7.5" /></svg>
+        </button>
+        <button class="title-btn btn-close" role="window-close" title="关闭">
+            <svg viewBox="0 0 10 10"><line x1="0.5" y1="0.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="0.5" x2="0.5" y2="9.5" /></svg>
+        </button>
+    </div>
+
+    <!-- 顶部工具栏 -->
+    <div id="toolbar">
+        <button class="tool-btn" id="btnNewTask" title="新建任务">
+            <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <line x1="12" y1="8" x2="12" y2="16" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+        </button>
+
+        <!-- 正在下载页工具按钮 -->
+        <div class="tool-group" id="toolsDownloading">
+            <button class="tool-btn" id="btnStart" title="开始下载（选中或全部）">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <line x1="12" y1="8" x2="12" y2="16" />
+                    <polyline points="8.5,12.5 12,16 15.5,12.5" />
+                </svg>
+            </button>
+            <button class="tool-btn" id="btnPause" title="暂停下载（选中或全部）">
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <line x1="10" y1="8.5" x2="10" y2="15.5" />
+                    <line x1="14" y1="8.5" x2="14" y2="15.5" />
+                </svg>
+            </button>
+            <button class="tool-btn" id="btnDeleteDl" title="删除选中任务到垃圾箱">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="4,7 20,7" />
+                    <path d="M9 7V4h6v3" />
+                    <path d="M6 7l1 13h10l1-13" />
+                    <line x1="10" y1="11" x2="10" y2="16" />
+                    <line x1="14" y1="11" x2="14" y2="16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 已完成页工具按钮 -->
+        <div class="tool-group" id="toolsCompleted" style="display: none;">
+            <button class="tool-btn" id="btnOpenFile" title="打开文件">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 3h7l5 5v13H7z" />
+                    <polyline points="14,3 14,8 19,8" />
+                    <line x1="10" y1="13" x2="16" y2="13" />
+                    <line x1="10" y1="17" x2="16" y2="17" />
+                </svg>
+            </button>
+            <button class="tool-btn" id="btnOpenFolder" title="打开所在文件夹">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 6h6l2 2h10v11H3z" />
+                </svg>
+            </button>
+            <button class="tool-btn" id="btnDeleteDone" title="删除选中任务到垃圾箱">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="4,7 20,7" />
+                    <path d="M9 7V4h6v3" />
+                    <path d="M6 7l1 13h10l1-13" />
+                    <line x1="10" y1="11" x2="10" y2="16" />
+                    <line x1="14" y1="11" x2="14" y2="16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 垃圾箱页工具按钮 -->
+        <div class="tool-group" id="toolsTrash" style="display: none;">
+            <button class="tool-btn" id="btnRestore" title="还原选中任务">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 14l-4-4 4-4" />
+                    <path d="M5 10h9a5 5 0 1 1 0 10h-3" />
+                </svg>
+            </button>
+            <button class="tool-btn" id="btnDeletePerm" title="彻底删除选中任务">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="4,7 20,7" />
+                    <path d="M9 7V4h6v3" />
+                    <path d="M6 7l1 13h10l1-13" />
+                    <line x1="10" y1="11" x2="10" y2="16" />
+                    <line x1="14" y1="11" x2="14" y2="16" />
+                </svg>
+            </button>
+        </div>
+
+        <button class="tool-btn btn-more" id="btnMore" title="更多菜单">
+            <svg viewBox="0 0 24 24">
+                <circle cx="6" cy="12" r="1.4" class="fill-dot" />
+                <circle cx="12" cy="12" r="1.4" class="fill-dot" />
+                <circle cx="18" cy="12" r="1.4" class="fill-dot" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- 多选操作条 -->
+    <div id="multiBar" style="display: none;">
+        <span id="multiCountText">已选择 0 项</span>
+        <button class="mini-link-btn" id="btnSelectAll">全选</button>
+        <button class="mini-link-btn" id="btnClearSel">全不选</button>
+        <button class="mini-link-btn primary" id="btnExitMulti">完成</button>
+    </div>
+
+    <!-- 主内容手风琴列表 -->
+    <div id="mainAccordion">
+        <!-- 正在下载 -->
+        <div class="cat-header active" id="hdrDownloading" data-cat="0">
+            <span class="cat-title" id="titleDownloading">正在下载</span>
+        </div>
+        <div class="cat-list active" id="listDownloading"></div>
+
+        <!-- 已完成 -->
+        <div class="cat-header" id="hdrCompleted" data-cat="1">
+            <span class="cat-title" id="titleCompleted">已完成</span>
+        </div>
+        <div class="cat-list collapsed" id="listCompleted"></div>
+
+        <!-- 垃圾箱 -->
+        <div class="cat-header" id="hdrTrash" data-cat="2">
+            <span class="cat-title" id="titleTrash">垃圾箱</span>
+        </div>
+        <div class="cat-list collapsed" id="listTrash"></div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div id="statusbar">
+        <button class="status-icon-btn" id="btnStatusSettings" title="计划与完成后操作">
+            <svg viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="7.5" />
+                <polyline points="10,6 10,10 13,12" />
+            </svg>
+        </button>
+        <div id="statusToastSlot">
+            <div id="toastBanner" style="display: none;"></div>
+        </div>
+        <span id="totalSpeedText">0B/s</span>
+    </div>
+
+    <!-- 状态栏时钟菜单 -->
+    <menu id="clockMenuPopup" class="context pop-menu">
+        <li class="pop-item" id="miScheduleTask" data-clock="schedule">
+            <span class="pop-label">计划任务</span>
+        </li>
+        <li class="pop-item" id="miAfterDoneEntry">
+            <span class="pop-label">下载完成后</span>
+            <span class="pop-arrow">
+                <svg viewBox="0 0 8 12"><polyline points="2,2 6,6 2,10" /></svg>
+            </span>
+            <menu id="afterDoneSubPopup" class="context pop-menu">
+                <li class="pop-item" data-after="1"><span class="pop-label">关机</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-after="2"><span class="pop-label">睡眠</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-after="3"><span class="pop-label">退出</span><span class="pop-check"></span></li>
+            </menu>
+        </li>
+    </menu>
+
+    <!-- 更多菜单（Sciter 原生嵌套 <menu>，支持鼠标悬停自动展开二级菜单） -->
+    <menu id="moreMenuPopup" class="context pop-menu">
+        <li class="pop-item" id="miPermDelete" data-cmd="perm-delete">
+            <span class="pop-label">彻底删除任务</span>
+        </li>
+        <li class="pop-item" id="miMultiSelect" data-cmd="toggle-multi">
+            <span class="pop-label">多选</span>
+            <span class="pop-check" id="chkMulti"></span>
+        </li>
+        <li class="pop-item" id="miSortEntry">
+            <span class="pop-label">排序</span>
+            <span class="pop-arrow">
+                <svg viewBox="0 0 8 12"><polyline points="2,2 6,6 2,10" /></svg>
+            </span>
+            <menu id="sortSubPopup" class="context pop-menu">
+                <li class="pop-item" data-sort="0"><span class="pop-label">默认</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="1"><span class="pop-label">按时间</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="2"><span class="pop-label">按类型</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="3"><span class="pop-label">按文件名</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="4"><span class="pop-label">按文件大小</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="5"><span class="pop-label">按状态</span><span class="pop-check"></span></li>
+                <li class="pop-item" data-sort="6"><span class="pop-label">按进度</span><span class="pop-check"></span></li>
+            </menu>
+        </li>
+        <hr class="pop-sep" />
+        <li class="pop-item" id="miSettings" data-cmd="open-settings">
+            <span class="pop-label">设置中心</span>
+        </li>
+        <li class="pop-item" id="miAbout" data-cmd="open-about">
+            <span class="pop-label">关于</span>
+        </li>
+        <li class="pop-item" id="miQuit" data-cmd="quit-app">
+            <span class="pop-label">退出</span>
+        </li>
+    </menu>
+
+    <!-- 任务右键菜单 -->
+    <popup id="taskContextMenu" class="pop-menu"></popup>
+
+    <!-- 新建任务分裂按钮下拉 -->
+    <popup id="newTaskSplitPopup" class="pop-menu">
+        <div class="pop-item" id="btnManualDownload">
+            <span class="pop-label">手动下载</span>
+        </div>
+    </popup>
+
+    <!-- 自绘编辑框右键菜单 -->
+    <popup id="textContextMenu">
+        <div class="context-command-item" data-command="undo"><span>撤销</span><kbd>Ctrl+Z</kbd></div>
+        <hr>
+        <div class="context-command-item" data-command="cut"><span>剪切</span><kbd>Ctrl+X</kbd></div>
+        <div class="context-command-item" data-command="copy"><span>复制</span><kbd>Ctrl+C</kbd></div>
+        <div class="context-command-item" data-command="paste"><span>粘贴</span><kbd>Ctrl+V</kbd></div>
+        <div class="context-command-item" data-command="delete"><span>删除</span><kbd>Del</kbd></div>
+        <hr>
+        <div class="context-command-item" data-command="select-all"><span>全选</span><kbd>Ctrl+A</kbd></div>
+    </popup>
+
+    <!-- 新建任务模态弹窗 -->
+    <div class="modal-overlay" id="modalNewTask">
+        <div class="modal-box modal-new-task">
+            <div class="modal-header">
+                <span class="modal-title">新建任务</span>
+                <button class="modal-close" id="btnCloseNewTask" title="关闭">
+                    <svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="new-task-input-wrap">
+                    <div id="newTaskPlaceholder">添加多个下载链接时，请确保每行只有一个链接。</div>
+                    <textarea id="newTaskInput"></textarea>
+                </div>
+                <div id="newTaskTip" class="form-tip" style="display: none;"></div>
+                <div class="split-btn-wrap" id="splitDownloadWrap">
+                    <button class="split-main-btn" id="btnDownloadNow">立即下载</button>
+                    <button class="split-arrow-btn" id="btnDownloadSplit" title="更多下载方式">
+                        <svg viewBox="0 0 10 6"><polygon points="1,1 9,1 5,5" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 计划任务模态弹窗 -->
+    <div class="modal-overlay" id="modalSchedule">
+        <div class="modal-box modal-schedule">
+            <div class="modal-header">
+                <span class="modal-title">计划任务</span>
+                <button class="modal-close" id="btnCloseSchedule" title="关闭">
+                    <svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sched-form-row">
+                    <input type="text" class="sched-num-input" id="schedHour" value="0" />
+                    <span class="sched-unit">时</span>
+                    <input type="text" class="sched-num-input" id="schedMin" value="0" />
+                    <span class="sched-unit">分</span>
+                    <input type="text" class="sched-num-input" id="schedSec" value="0" />
+                    <span class="sched-unit">秒 后</span>
+                    <div class="gui-select sched-select" id="schedActionSelect" tabindex="0">
+                        <div class="caption" id="schedActionCaption">开始全部任务</div>
+                        <svg class="arrow-svg" viewBox="0 0 10 6"><path d="M1 1 L5 5 L9 1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        <popup class="gui-select-popup" id="schedActionPopup">
+                            <div class="option-item hot" data-val="0">开始全部任务</div>
+                            <div class="option-item" data-val="1">暂停全部任务</div>
+                            <div class="option-item" data-val="2">关机</div>
+                            <div class="option-item" data-val="3">睡眠</div>
+                            <div class="option-item" data-val="4">退出程序</div>
+                        </popup>
+                    </div>
+                </div>
+                <div class="sched-btn-row">
+                    <button class="sched-add-btn" id="btnAddSchedule">添加</button>
+                </div>
+                <div id="schedTip" class="form-tip" style="display: none;"></div>
+                <div class="sched-list" id="schedList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彻底删除确认弹窗 -->
+    <div class="modal-overlay" id="modalConfirmDelete">
+        <div class="modal-box modal-confirm">
+            <div class="modal-header">
+                <span class="modal-title">彻底删除任务</span>
+                <button class="modal-close" id="btnCloseConfirm" title="关闭">
+                    <svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="confirmDeleteMsg" class="confirm-msg">确定要彻底删除所选任务吗？</div>
+                <label class="gui-check">
+                    <input type="checkbox" id="chkDeleteLocalFile" />
+                    <span class="gui-check-box"><span class="gui-check-mark"></span></span>
+                    <span>同时删除本地磁盘上的文件</span>
+                </label>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="btnCancelConfirm">取消</button>
+                    <button class="btn-danger" id="btnOkConfirm">彻底删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 重复任务/同名文件确认弹窗 -->
+    <div class="modal-overlay" id="modalDuplicateTask">
+        <div class="modal-box modal-confirm">
+            <div class="modal-header">
+                <span class="modal-title">发现同名任务或文件</span>
+                <button class="modal-close" id="btnCloseDup" title="关闭">
+                    <svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9" /><line x1="9" y1="1" x2="1" y2="9" /></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="dupTaskMsg" class="confirm-msg">已存在同名文件或任务，请选择要重新下载还是自动重命名？</div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="btnCancelDup">取消</button>
+                    <button class="btn-secondary" id="btnAutoRenameDup">自动重命名</button>
+                    <button class="btn-primary" id="btnRedownloadDup">重新下载</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

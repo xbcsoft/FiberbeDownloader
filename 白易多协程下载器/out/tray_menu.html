@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html window-frame="transparent">
+<head>
+    <meta charset="UTF-8">
+    <title>托盘菜单</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            width: *;
+            height: *;
+            overflow: hidden;
+            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+            cursor: default;
+        }
+        .menu-box {
+            margin: 6px;
+            padding: 1px 0;
+            width: *;
+            height: max-content;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+            flow: vertical;
+        }
+        .menu-item {
+            height: 30px;
+            padding: 0 16px;
+            flow: horizontal;
+            content-vertical-align: middle;
+            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #222222;
+            background: #ffffff;
+            cursor: default;
+        }
+        .menu-item.hovered {
+            background: #1a94ff;
+            color: #ffffff;
+        }
+        .menu-sep {
+            width: *;
+            height: 1px;
+            margin: 3px 0;
+            background: #eeeeee;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-box" id="menuBox">
+        <div class="menu-item" data-cmd="show-main">显示主界面</div>
+        <div class="menu-item" data-cmd="new-task">新建任务(N)</div>
+        <div class="menu-item" data-cmd="start-all">开始全部任务</div>
+        <div class="menu-item" data-cmd="pause-all">暂停全部任务</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item" data-cmd="quit">退出(X)</div>
+    </div>
+    <script>
+        var menuBox = document.getElementById("menuBox");
+
+        function clearHover() {
+            menuBox.querySelectorAll(".menu-item.hovered").forEach(function (el) {
+                el.classList.remove("hovered");
+            });
+        }
+
+        function resetMenuHover() {
+            clearHover();
+        }
+
+        menuBox.addEventListener("mousemove", function (evt) {
+            var item = evt.target.closest(".menu-item");
+            menuBox.querySelectorAll(".menu-item").forEach(function (el) {
+                if (el === item) el.classList.add("hovered");
+                else el.classList.remove("hovered");
+            });
+        });
+
+        menuBox.addEventListener("mouseleave", function () {
+            clearHover();
+        });
+
+        menuBox.addEventListener("mouseup", function (evt) {
+            if (evt.button !== 1 && evt.button !== 0) return;
+            var item = evt.target.closest(".menu-item");
+            if (!item) return;
+            evt.preventDefault();
+            evt.stopPropagation();
+            clearHover();
+            Window.this.state = Window.WINDOW_HIDDEN;
+            var cmd = item.getAttribute("data-cmd");
+            if (typeof onTrayMenuCommand === "function") {
+                onTrayMenuCommand(cmd);
+            }
+        });
+    </script>
+</body>
+</html>
